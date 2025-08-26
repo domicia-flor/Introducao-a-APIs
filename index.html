@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+ <meta charset="UTF-8">
+ <title>Previsão do Tempo</title>
+ <style>
+ body {
+font-family: Arial, sans-serif;
+ background: #eef2f7;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ height: 100vh;
+ }
+ .card {
+ background: #fff;
+ padding: 20px;
+ border-radius: 12px;
+ box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+ text-align: center;
+ width: 300px;
+ }
+ input, button {
+ padding: 8px;
+ margin: 8px 0;
+ border-radius: 6px;
+ border: 1px solid #ccc;
+ width: 100%;
+ }
+ button {
+ background: #4f46e5;
+color: white;
+ font-weight: bold;
+ cursor: pointer;
+ }
+ button:hover { background: #3730a3; }
+ #resultado {
+ margin-top: 15px;
+ font-size: 1.1em;
+ }
+ </style>
+</head>
+<body>
+ <div class="card">
+ <h2>️ Previsão do Tempo</h2>
+ <input type="text" id="cidade" placeholder="Digite a cidade">
+ <button onclick="buscarTempo()">Buscar</button>
+ <div id="resultado">Digite uma cidade para ver o clima.</div>
+ </div>
+ <script>
+ async function buscarTempo() {
+ const cidade = document.getElementById("cidade").value;
+ const apiKey = "SUA_API_KEY_AQUI"; // substitua pela sua chave da
+OpenWeatherMap
+const url =
+`https://api.openweathermap.org/data/2.5/weather?q=${cidade}&appid=${apiKey}&u
+nits=metric&lang=pt_br`;
+ try {
+ const resposta = await fetch(url);
+ if (!resposta.ok) throw new Error("Cidade não encontrada!");
+ 
+ const dados = await resposta.json();
+ const descricao = dados.weather[0].description;
+ const temp = dados.main.temp;
+ const umidade = dados.main.humidity;
+ document.getElementById("resultado").innerHTML = `
+ <p><strong>${dados.name}</strong></p>
+ <p>️ Temperatura: ${temp}°C</p>
+ <p>💧 Umidade: ${umidade}%</p>
+ <p>☁️ Condição: ${descricao}</p>
+ `;
+ } catch (erro) {
+ document.getElementById("resultado").innerHTML = "❌ " + erro.message;
+ }
+ }
+ </script>
+</body>
+</html>
